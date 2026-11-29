@@ -1,0 +1,27 @@
+name: Deploy Jellyfin VM
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * 0'
+
+concurrency:
+  group: jellyfin-vm-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: home/ansible/.gitea/workflows/deploy.yml@main
+    with:
+      deploy_host: ${{ vars.DEPLOY_HOST }}
+      deploy_path: /home/md/jellyfin
+      deploy_repository: ${{ vars.DEPLOY_REPOSITORY || 'https://gitea.{HOMELAB_DOMAIN}/home/jellyfin.git' }}
+      deploy_branch: main
+      deploy_user: deploy
+      health_urls: http://${{ vars.DEPLOY_HOST }}:8096/System/Info/Public
+      health_delay: 45
+      rollback_service: jellyfin
+    secrets:
+      ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
+      ssh_private_key_passphrase: ${{ secrets.SSH_PRIVATE_KEY_PASSPHRASE }}
+      deploy_known_hosts: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
