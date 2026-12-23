@@ -51,12 +51,3 @@ MFA is supported: users with MFA enabled enter their normal Authentik
 password followed by a semicolon and their current TOTP token
 (`password;123456`). See the [Authentik setup notes](../authentik/README.md#jellyfin-ldap-integration)
 and [Authentik's Jellyfin integration docs](https://integrations.goauthentik.io/media/jellyfin/).
-
-### Remote IP address filter
-
-In Jellyfin, open **Dashboard > Networking**, enable **Allow remote
-connections to this server**, and set **Remote IP address filter** to the
-same Cloudflare IP ranges/netmasks configured in
-`traefik-public/docker.env` as `CLOUDFLARE_IP_LIST`. This lets Jellyfin
-accept the forwarded client IPs from the Cloudflare proxies. See the
-[Traefik public setup notes](../traefik-public/README.md#crowdsec).
